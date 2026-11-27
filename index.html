@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Techkriti — Annual Technical &amp; Entrepreneurial Festival</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060913',
+            surface: '#0d1424',
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    .bg-tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 font-sans antialiased selection:bg-cyan-500/30 selection:text-cyan-200 min-h-screen flex flex-col">
+  <!-- Subtle Grid & Ambient Glow -->
+  <div class="fixed inset-0 bg-tech-grid pointer-events-none -z-10"></div>
+  <div class="fixed top-[-12rem] left-1/2 -translate-x-1/2 w-[44rem] h-[24rem] rounded-full bg-cyan-500/15 blur-[120px] pointer-events-none -z-10"></div>
+  <div class="fixed bottom-[-10rem] right-[-6rem] w-[28rem] h-[28rem] rounded-full bg-indigo-600/15 blur-[120px] pointer-events-none -z-10"></div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-30 border-b border-slate-800/80 bg-obsidian/80 backdrop-blur-md">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-500 flex items-center justify-center text-obsidian font-display font-bold text-lg shadow-lg shadow-cyan-500/20">
+          T
+        </span>
+        <span class="font-display font-bold text-lg tracking-tight text-white group-hover:text-cyan-300 transition-colors">
+          TECHKRITI
+        </span>
+      </a>
+
+      <div class="hidden sm:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#countdown" class="hover:text-cyan-400 transition-colors">Countdown</a>
+        <a href="#events" class="hover:text-cyan-400 transition-colors">Events</a>
+        <a href="#about" class="hover:text-cyan-400 transition-colors">About</a>
+      </div>
+
+      <button
+        type="button"
+        data-open-modal="General Pass"
+        class="px-4 py-2 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition-all shadow-md shadow-cyan-500/20 cursor-pointer"
+      >
+        Register Now
+      </button>
+    </nav>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero + Countdown Section -->
+    <section id="countdown" class="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-20 text-center">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 text-cyan-300 text-xs font-mono uppercase tracking-wider mb-6">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+        March 19 – 22, 2027 • Annual Tech Fest
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white leading-[1.08] max-w-4xl mx-auto">
+        Engineer the Future at
+        <span class="bg-gradient-to-r from-cyan-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
+          Techkriti &rsquo;27
+        </span>
+      </h1>
+
+      <p class="mt-5 text-base sm:text-lg text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        Four days of high-stakes robotics, sleepless hackathons, and visionary startup pitches. Join builders, coders, and innovators competing on the grand stage.
+      </p>
+
+      <!-- Countdown Timer -->
+      <div class="mt-12 max-w-2xl mx-auto">
+        <p id="countdown-label" class="text-xs font-mono uppercase tracking-[0.2em] text-slate-400 mb-4">
+          Countdown to Opening Ceremony
+        </p>
+
+        <div id="countdown-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+          <div class="rounded-2xl border border-slate-800 bg-surface/80 backdrop-blur p-5 shadow-xl">
+            <div id="days" class="font-mono text-3xl sm:text-5xl font-bold text-white tabular-nums">00</div>
+            <div class="mt-1.5 text-xs font-mono uppercase tracking-widest text-cyan-400">Days</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-surface/80 backdrop-blur p-5 shadow-xl">
+            <div id="hours" class="font-mono text-3xl sm:text-5xl font-bold text-white tabular-nums">00</div>
+            <div class="mt-1.5 text-xs font-mono uppercase tracking-widest text-cyan-400">Hours</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-surface/80 backdrop-blur p-5 shadow-xl">
+            <div id="minutes" class="font-mono text-3xl sm:text-5xl font-bold text-white tabular-nums">00</div>
+            <div class="mt-1.5 text-xs font-mono uppercase tracking-widest text-cyan-400">Minutes</div>
+          </div>
+          <div class="rounded-2xl border border-slate-800 bg-surface/80 backdrop-blur p-5 shadow-xl">
+            <div id="seconds" class="font-mono text-3xl sm:text-5xl font-bold text-cyan-300 tabular-nums">00</div>
+            <div class="mt-1.5 text-xs font-mono uppercase tracking-widest text-cyan-400">Seconds</div>
+          </div>
+        </div>
+
+        <p id="countdown-status" class="hidden mt-4 text-sm font-mono text-emerald-400"></p>
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="#events"
+          class="px-6 py-3 rounded-xl bg-white text-slate-950 font-semibold text-sm hover:bg-slate-200 transition-colors"
+        >
+          Explore Events
+        </a>
+        <button
+          type="button"
+          data-open-modal="General Pass"
+          class="px-6 py-3 rounded-xl border border-slate-700 bg-surface/70 hover:border-cyan-500/60 hover:text-cyan-300 text-slate-200 font-semibold text-sm transition-colors cursor-pointer"
+        >
+          Claim Event Pass
+        </button>
+      </div>
+    </section>
+
+    <!-- 3 Event Cards Section -->
+    <section id="events" class="max-w-6xl mx-auto px-4 sm:px-6 py-16 border-t border-slate-800/70">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">Featured Competitions</span>
+          <h2 class="mt-2 font-display text-3xl sm:text-4xl font-bold text-white">Flagship Events</h2>
+        </div>
+        <p class="text-sm text-slate-400 max-w-md">
+          Pick your arena and register your squad before slots fill up.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Event Card 1: Robowars -->
+        <article class="group rounded-2xl border border-slate-800 bg-surface/90 p-6 flex flex-col justify-between hover:border-cyan-500/50 hover:-translate-y-1 transition-all duration-200 shadow-lg">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-xs font-mono">
+                Robotics
+              </span>
+              <span class="text-xs font-mono text-slate-400">Day 1 &ndash; 3</span>
+            </div>
+
+            <div class="w-11 h-11 rounded-xl bg-cyan-500/15 border border-cyan-500/25 flex items-center justify-center text-cyan-300 mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+              </svg>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-cyan-300 transition-colors">
+              Robowars Arena
+            </h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Custom-built combat bots clash inside a reinforced polycarbonate cage. Engineer torque, armor, and kinetic weapons to outlast every challenger.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-800/90">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-300 mb-4">
+              <span>Prize: <strong class="text-white">&#8377;2,50,000</strong></span>
+              <span>Team: <strong class="text-white">2 &ndash; 5</strong></span>
+            </div>
+            <button
+              type="button"
+              data-open-modal="Robowars Arena"
+              class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-cyan-500 text-slate-100 hover:text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+            >
+              Register for Robowars
+            </button>
+          </div>
+        </article>
+
+        <!-- Event Card 2: CodeBlitz Hackathon -->
+        <article class="group rounded-2xl border border-slate-800 bg-surface/90 p-6 flex flex-col justify-between hover:border-indigo-400/50 hover:-translate-y-1 transition-all duration-200 shadow-lg">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-2.5 py-1 rounded-md bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 text-xs font-mono">
+                Software &amp; AI
+              </span>
+              <span class="text-xs font-mono text-slate-400">36 Hours</span>
+            </div>
+
+            <div class="w-11 h-11 rounded-xl bg-indigo-500/15 border border-indigo-500/25 flex items-center justify-center text-indigo-300 mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+              </svg>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-indigo-300 transition-colors">
+              CodeBlitz Hackathon
+            </h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              A nonstop 36-hour build sprint across AI agents, developer tooling, and climate tech. Ship a working prototype and demo live to industry judges.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-800/90">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-300 mb-4">
+              <span>Prize: <strong class="text-white">&#8377;1,80,000</strong></span>
+              <span>Team: <strong class="text-white">1 &ndash; 4</strong></span>
+            </div>
+            <button
+              type="button"
+              data-open-modal="CodeBlitz Hackathon"
+              class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-indigo-400 text-slate-100 hover:text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+            >
+              Register for CodeBlitz
+            </button>
+          </div>
+        </article>
+
+        <!-- Event Card 3: Technovation Pitch -->
+        <article class="group rounded-2xl border border-slate-800 bg-surface/90 p-6 flex flex-col justify-between hover:border-emerald-400/50 hover:-translate-y-1 transition-all duration-200 shadow-lg">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-5">
+              <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-xs font-mono">
+                Entrepreneurship
+              </span>
+              <span class="text-xs font-mono text-slate-400">Day 4 Finale</span>
+            </div>
+
+            <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-300 mb-4">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white group-hover:text-emerald-300 transition-colors">
+              Technovation Pitch
+            </h3>
+            <p class="mt-2.5 text-sm text-slate-400 leading-relaxed">
+              Present your deep-tech venture to angel investors and founders. Compete for seed grants, cloud credits, and fast-track incubation support.
+            </p>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-800/90">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-300 mb-4">
+              <span>Prize: <strong class="text-white">&#8377;2,00,000</strong></span>
+              <span>Team: <strong class="text-white">1 &ndash; 3</strong></span>
+            </div>
+            <button
+              type="button"
+              data-open-modal="Technovation Pitch"
+              class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-emerald-400 text-slate-100 hover:text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+            >
+              Register for Technovation
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Compact About Strip -->
+    <section id="about" class="max-w-6xl mx-auto px-4 sm:px-6 pb-20">
+      <div class="rounded-2xl border border-slate-800 bg-gradient-to-r from-surface via-surface to-cyan-950/30 p-8 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <h2 class="font-display text-2xl font-bold text-white">Ready to compete at Techkriti?</h2>
+          <p class="mt-2 text-sm text-slate-400 max-w-xl">
+            Open to college students and independent innovators. Early registration includes workshop access and campus fest pass perks.
+          </p>
+        </div>
+        <button
+          type="button"
+          data-open-modal="General Pass"
+          class="shrink-0 px-5 py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+        >
+          Get Your Pass
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500 font-mono">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span>TECHKRITI &rsquo;27 &bull; Annual Technical &amp; Entrepreneurial Festival</span>
+      <span>Built with HTML, Tailwind CSS &amp; JavaScript</span>
+    </div>
+  </footer>
+
+  <!-- Registration Modal -->
+  <div
+    id="register-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-surface p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modal-title" class="font-display text-xl font-bold text-white">Event Registration</h3>
+        <button
+          type="button"
+          id="close-modal"
+          aria-label="Close modal"
+          class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="register-form" class="space-y-4">
+        <div>
+          <label for="event-select" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+            Selected Track
+          </label>
+          <select
+            id="event-select"
+            name="event"
+            class="w-full rounded-xl border border-slate-700 bg-obsidian px-3.5 py-2.5 text-sm text-white focus:border-cyan-400 focus:outline-none"
+          >
+            <option value="General Pass">General Pass (All Access)</option>
+            <option value="Robowars Arena">Robowars Arena</option>
+            <option value="CodeBlitz Hackathon">CodeBlitz Hackathon</option>
+            <option value="Technovation Pitch">Technovation Pitch</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="participant-name" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+            Full Name
+          </label>
+          <input
+            id="participant-name"
+            name="name"
+            type="text"
+            required
+            placeholder="Ada Lovelace"
+            class="w-full rounded-xl border border-slate-700 bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-cyan-400 focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label for="participant-email" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">
+            Email Address
+          </label>
+          <input
+            id="participant-email"
+            name="email"
+            type="email"
+            required
+            placeholder="ada@college.edu"
+            class="w-full rounded-xl border border-slate-700 bg-obsidian px-3.5 py-2.5 text-sm text-white placeholder:text-slate-600 focus:border-cyan-400 focus:outline-none"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-2.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-semibold text-sm transition-colors cursor-pointer"
+        >
+          Confirm Registration
+        </button>
+      </form>
+
+      <div id="register-success" class="hidden text-center py-4">
+        <div class="w-12 h-12 mx-auto rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h4 class="font-display text-lg font-bold text-white">You&rsquo;re registered!</h4>
+        <p id="register-summary" class="mt-1.5 text-sm text-slate-400"></p>
+        <button
+          type="button"
+          id="done-modal"
+          class="mt-5 px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium transition-colors cursor-pointer"
+        >
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
